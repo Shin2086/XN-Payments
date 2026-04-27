@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Send Payment</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0f0f0f; color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .wrap { width: 100%; max-width: 480px; }
+  h1 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+  .sub { font-size: 14px; color: #888; margin-bottom: 24px; }
+  .card { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; display: flex; align-items: center; gap: 14px; }
+  .icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .info { flex: 1; min-width: 0; }
+  .label { font-size: 12px; color: #888; margin-bottom: 2px; }
+  .value { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .copy-btn { background: #2a2a2a; border: none; border-radius: 8px; padding: 7px 14px; font-size: 13px; font-weight: 500; color: #fff; cursor: pointer; flex-shrink: 0; transition: background 0.15s; }
+  .copy-btn:hover { background: #333; }
+  .copy-btn.copied { background: #1a3a2a; color: #4ade80; }
+  .note { font-size: 12px; color: #555; text-align: center; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Send Payment</h1>
+  <p class="sub">Tap copy, open the app, and paste when sending.</p>
+  <div id="methods"></div>
+  <p class="note">Reach out after sending so I can confirm receipt.</p>
+</div>
+<script>
+const methods = [
+  { icon: "💸", label: "Cash App", value: "ExSh2086", bg: "#0d2e14" },
+  { icon: "💙", label: "PayPal", value: "ExSh86", bg: "#0a1a30" },
+  { icon: "💜", label: "Venmo", value: "ExSh86", bg: "#1a1030" },
+  { icon: "🏦", label: "Zelle", value: "saperez1208@gmail.com", bg: "#1a1500" },
+  { icon: "🪙", label: "Litecoin (LTC)", value: "MRJi8auUfPqBcuvrD6QE3gs7wyeH9BUdN8", bg: "#1a1a1a" },
+];
+
+const container = document.getElementById("methods");
+methods.forEach(m => {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="icon" style="background:${m.bg}">${m.icon}</div>
+    <div class="info">
+      <div class="label">${m.label}</div>
+      <div class="value">${m.value}</div>
+    </div>
+    <button class="copy-btn" data-val="${m.value}">Copy</button>
+  `;
+  container.appendChild(card);
+});
+
+document.querySelectorAll(".copy-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    navigator.clipboard.writeText(btn.dataset.val).catch(() => {
+      const ta = document.createElement("textarea");
+      ta.value = btn.dataset.val;
+      document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); ta.remove();
+    });
+    btn.textContent = "Copied!";
+    btn.classList.add("copied");
+    setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("copied"); }, 2000);
+  });
+});
+</script>
+</body>
+</html>
